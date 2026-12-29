@@ -178,6 +178,10 @@ def test_parses_empty_in_every_type_and_tag(
         ),
         ("MULTILINESTRING M (EMPTY, EMPTY)", MultiLineString(Dim.XYM, ((), ()))),
         ("MULTIPOLYGON(EMPTY)", MultiPolygon(Dim.XY, ((),))),
+        (
+            "MULTIPOLYGON(((0 0, 1 0, 1 1, 0 0)), EMPTY)",
+            MultiPolygon(Dim.XY, ((((0, 0), (1, 0), (1, 1), (0, 0)),), ())),
+        ),
         ("MULTIPOLYGON Z ((EMPTY))", MultiPolygon(Dim.XYZ, (((),),))),
         (
             "MULTIPOLYGON ZM (EMPTY, (EMPTY), (EMPTY, (1 2 3 4)))",
@@ -190,6 +194,7 @@ def test_parses_empty_in_every_type_and_tag(
         "empty-lines",
         "tagged-empty-lines",
         "empty-surface",
+        "trailing-empty-surface",
         "empty-ring-in-surface",
         "empty-surface-and-rings",
     ],
